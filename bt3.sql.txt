@@ -1,0 +1,35 @@
+create database bt3_ss6_db;
+use bt3_ss6_db;
+
+create table bookings (
+    booking_id int auto_increment primary key,
+    user_id int,
+    status varchar(20)
+);
+
+insert into bookings (user_id, status) values
+(1,'cancelled'), (1,'cancelled'), (1,'cancelled'),
+(1,'cancelled'), (1,'cancelled'), (1,'cancelled'),
+(1,'completed'), (1,'completed'), (1,'pending'),
+(1,'completed'), (1,'pending'), (1,'completed'),
+
+(2,'cancelled'), (2,'cancelled'), (2,'completed'),
+(2,'pending'), (2,'completed'), (2,'cancelled'),
+(2,'completed'), (2,'pending'), (2,'completed'),
+
+(3,'cancelled'), (3,'cancelled'), (3,'cancelled'),
+(3,'completed'), (3,'completed'), (3,'completed'),
+(3,'pending'), (3,'pending'), (3,'completed'),
+(3,'completed'), (3,'pending'), (3,'completed'),
+(3,'completed'), (3,'pending'), (3,'completed'),
+
+(4,'cancelled'), (4,'cancelled'), (4,'cancelled'),
+(4,'cancelled'), (4,'cancelled'), (4,'cancelled'),
+(4,'cancelled'), (4,'completed'), (4,'pending'),
+(4,'completed'), (4,'pending');
+
+select user_id
+from Bookings
+group by user_id
+having COUNT(*) >= 10
+and SUM(status = 'CANCELLED') > 5;
