@@ -9,11 +9,11 @@ create table Users (
 
 insert into Users
 values
-(1, 'như', 550),
-(2, 'hiền', 10),
-(3, 'danh', 333),
-(4, 'trường', Null),
-(5, 'nam', 150);
+(1, 'Duy', 550),
+(2, 'Lan', 10),
+(3, 'Khoa', 333),
+(4, 'Hoang', Null),
+(5, 'Huy', 150);
 
 select 
     UserName,
